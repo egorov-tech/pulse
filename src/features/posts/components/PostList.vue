@@ -8,6 +8,7 @@
         width="1000"
         height="420"
         class="featured-post__cover"
+        fetchpriority="high"
         decoding="async"
         @error="brokenCover = featuredPost.image"
       />

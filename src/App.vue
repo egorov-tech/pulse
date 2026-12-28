@@ -65,6 +65,8 @@ export default {
 
 .app-main {
   flex: 1;
+  /* Подвал ниже экрана: он не прыгает, когда приходит лента. */
+  min-height: 100vh;
 }
 
 .app-brand {
