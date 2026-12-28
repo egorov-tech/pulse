@@ -47,7 +47,7 @@ export default {
   name: 'MobileNav',
   components: { Icon, ThemeSwitcher },
   setup() {
-    const isMobile = ref(false);
+    const isMobile = ref(window.innerWidth <= 768);
 
     const checkMobile = () => {
       isMobile.value = window.innerWidth <= 768;
@@ -105,10 +105,8 @@ export default {
 
 .mobile-nav__label {
   font-family: var(--font-sans);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .mobile-nav__divider {
@@ -122,9 +120,4 @@ export default {
   padding: 0.5rem;
 }
 
-@media (max-width: 380px) {
-  .mobile-nav__label {
-    display: none;
-  }
-}
 </style>

@@ -1,9 +1,9 @@
 /* ── Global utility classes ── */
 
 .container {
-    max-width: var(--container-max);
+    max-width: calc(var(--container-max) + 2 * var(--spacing-xl));
     margin: 0 auto;
-    padding: 0 var(--spacing-lg);
+    padding: 0 var(--spacing-xl);
 }
 
 @media (max-width: 768px) {
@@ -24,8 +24,6 @@
     font-family: var(--font-sans);
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-semibold);
-    letter-spacing: var(--letter-spacing-caps);
-    text-transform: uppercase;
     color: var(--color-accent);
     display: inline-block;
 }

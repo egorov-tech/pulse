@@ -1,8 +1,5 @@
 <template>
   <header class="masthead">
-    <!-- Scroll progress bar -->
-    <div class="masthead__progress" :style="{ width: scrollProgress + '%' }"></div>
-
     <!-- Top strip: dateline + nav + theme -->
     <div class="masthead__top">
       <div class="masthead__top-inner">
@@ -10,19 +7,19 @@
 
         <ul class="masthead__nav-list">
           <li>
-            <router-link to="/posts" class="masthead__nav-link" aria-label="Home">
+            <router-link to="/posts" class="masthead__nav-link">
               <Icon icon="ph:house-simple" width="18" height="18" />
               <span class="masthead__nav-label">Home</span>
             </router-link>
           </li>
           <li>
-            <router-link to="/favorites" class="masthead__nav-link" aria-label="Favorites">
+            <router-link to="/favorites" class="masthead__nav-link">
               <Icon icon="ph:heart" width="18" height="18" />
               <span class="masthead__nav-label">Saved</span>
             </router-link>
           </li>
           <li>
-            <router-link to="/about" class="masthead__nav-link" aria-label="About">
+            <router-link to="/about" class="masthead__nav-link">
               <Icon icon="ph:info" width="18" height="18" />
               <span class="masthead__nav-label">About</span>
             </router-link>
@@ -40,10 +37,10 @@
 
     <!-- Masthead logo -->
     <div class="masthead__brand">
-      <router-link to="/" class="masthead__logo" aria-label="Pulse — Home">
+      <router-link to="/" class="masthead__logo" aria-label="Pulse, home">
         <span class="masthead__logo-text">Pulse</span>
       </router-link>
-      <p class="masthead__tagline">Technology &amp; Innovation</p>
+      <p class="masthead__tagline">Stories from the DEV community</p>
     </div>
 
     <!-- Bottom rule -->
@@ -58,11 +55,6 @@ import ThemeSwitcher from './ThemeSwitcher.vue';
 export default {
   name: 'Navbar',
   components: { Icon, ThemeSwitcher },
-  data() {
-    return {
-      scrollProgress: 0
-    };
-  },
   computed: {
     formattedDate() {
       return new Date().toLocaleDateString('en-US', {
@@ -72,43 +64,15 @@ export default {
         day: 'numeric'
       });
     }
-  },
-  mounted() {
-    window.addEventListener('scroll', this.handleScroll, { passive: true });
-    this.handleScroll();
-  },
-  beforeUnmount() {
-    window.removeEventListener('scroll', this.handleScroll);
-  },
-  methods: {
-    handleScroll() {
-      const scrollTop = window.scrollY;
-      const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
-      this.scrollProgress = documentHeight > 0 ? (scrollTop / documentHeight) * 100 : 0;
-    }
   }
 };
 </script>
 
 <style scoped>
 .masthead {
-  position: sticky;
-  top: 0;
-  z-index: 100;
   background: var(--color-paper);
   border-bottom: 2px solid var(--color-ink);
   transition: background-color 0.35s ease, border-color 0.35s ease;
-}
-
-/* Scroll progress */
-.masthead__progress {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 3px;
-  background: var(--color-accent);
-  transition: width 0.1s linear;
-  z-index: 10;
 }
 
 /* Top strip */
@@ -129,8 +93,6 @@ export default {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-caps);
-  text-transform: uppercase;
   color: var(--color-ink-muted);
   transition: color 0.35s ease;
 }
@@ -149,8 +111,6 @@ export default {
   padding: 0.375rem 0.625rem;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-caps);
-  text-transform: uppercase;
   color: var(--color-ink-muted);
   text-decoration: none;
   border-radius: var(--border-radius-sm);
@@ -238,8 +198,6 @@ export default {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-regular);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--color-ink-muted);
   margin-top: 0.25rem;
   transition: color 0.35s ease;

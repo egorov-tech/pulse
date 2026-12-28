@@ -1,6 +1,7 @@
 <template>
   <div class="app-layout">
     <navbar v-if="!isMobile" class="desktop-nav"></navbar>
+    <router-link v-else to="/posts" class="app-brand">Pulse</router-link>
 
     <main class="app-main">
       <router-view></router-view>
@@ -10,14 +11,14 @@
       <div class="app-footer__inner">
         <div class="app-footer__brand">
           <span class="app-footer__logo">Pulse</span>
-          <span class="app-footer__tagline">Technology &amp; Innovation</span>
+          <span class="app-footer__tagline">Stories from the DEV community</span>
         </div>
         <div class="app-footer__links">
           <router-link to="/posts">Home</router-link>
           <router-link to="/favorites">Saved</router-link>
           <router-link to="/about">About</router-link>
         </div>
-        <p class="app-footer__copy">&copy; {{ currentYear }} Pulse. All rights reserved.</p>
+        <p class="app-footer__copy">Articles belong to their authors on <a href="https://dev.to" target="_blank" rel="noopener">DEV</a>.</p>
       </div>
     </footer>
 
@@ -35,8 +36,7 @@ import { ref, onMounted, onBeforeUnmount } from 'vue';
 export default {
   components: { Navbar, MobileNav, NotificationContainer },
   setup() {
-    const isMobile = ref(false);
-    const currentYear = new Date().getFullYear();
+    const isMobile = ref(window.innerWidth <= 768);
 
     const checkMobile = () => {
       isMobile.value = window.innerWidth <= 768;
@@ -51,7 +51,7 @@ export default {
       window.removeEventListener('resize', checkMobile);
     });
 
-    return { isMobile, currentYear };
+    return { isMobile };
   }
 };
 </script>
@@ -65,6 +65,16 @@ export default {
 
 .app-main {
   flex: 1;
+}
+
+.app-brand {
+  padding: 0.75rem var(--spacing-md);
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  border-bottom: 3px solid var(--color-ink);
 }
 
 /* Footer */
@@ -103,8 +113,6 @@ export default {
 .app-footer__tagline {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
-  letter-spacing: var(--letter-spacing-caps);
-  text-transform: uppercase;
   color: var(--color-ink-muted);
 }
 
@@ -117,8 +125,6 @@ export default {
 .app-footer__links a {
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-caps);
-  text-transform: uppercase;
   color: var(--color-ink-muted);
   text-decoration: none;
   transition: color var(--transition-fast);

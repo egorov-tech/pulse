@@ -71,11 +71,49 @@ describe('PostPage', () => {
         expect(wrapper.text()).toContain('Second story')
     })
 
-    it('shows fallback articles when the API is down', async () => {
-        newsService.fetchArticles.mockRejectedValue(new Error('Network Error'))
-
+    it('says so and offers a retry when the API is down', async () => {
+        newsService.fetchArticles.mockRejectedValueOnce(new Error('Network Error'))
         const wrapper = await mountPage()
 
-        expect(wrapper.text()).toContain('Breakthrough in Quantum Computing Achieved')
+        expect(wrapper.find('[role="alert"]').text()).toContain("DEV didn't respond")
+        expect(wrapper.findAll('article')).toHaveLength(0)
+
+        newsService.fetchArticles.mockResolvedValueOnce({ articles: [article(3, 'Back online')], hasMore: false })
+        await wrapper.find('[role="alert"] button').trigger('click')
+        await flushPromises()
+
+        expect(wrapper.text()).toContain('Back online')
+        expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+    })
+
+    it('ignores a late answer for the previous topic', async () => {
+        newsService.fetchArticles.mockResolvedValueOnce({ articles: [], hasMore: false })
+        const wrapper = await mountPage()
+        let answerSlow
+        newsService.fetchArticles
+            .mockReturnValueOnce(new Promise((resolve) => (answerSlow = resolve)))
+            .mockResolvedValueOnce({ articles: [article(5, 'AI story')], hasMore: false })
+
+        store.dispatch('post/setTag', 'webdev')
+        store.dispatch('post/setTag', 'ai')
+        await flushPromises()
+        answerSlow({ articles: [article(4, 'Old topic story')], hasMore: false })
+        await flushPromises()
+
+        expect(wrapper.text()).toContain('AI story')
+        expect(wrapper.text()).not.toContain('Old topic story')
+    })
+
+    it('sorts by reactions and shows the chosen order', async () => {
+        newsService.fetchArticles.mockResolvedValue({
+            articles: [article(6, 'Quiet'), { ...article(7, 'Popular'), reactions: 90 }],
+            hasMore: false,
+        })
+        const wrapper = await mountPage()
+        await wrapper.find('select').setValue('reactions')
+
+        expect(wrapper.find('h2').text()).toBe('Popular')
+        expect(wrapper.find('select').element.value).toBe('reactions')
+        store.commit('post/setSelectedSort', '')
     })
 })

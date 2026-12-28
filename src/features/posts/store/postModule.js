@@ -27,9 +27,10 @@ export const postModule = {
         showScrollTop: false,
         error: null,
         sortOptions: [
-            {value: "", name: "No sorting"},
-            {value: "title", name: "By title"},
-            {value: "body", name: "By description"}
+            {value: "", name: "DEV order"},
+            {value: "publishedAt", name: "Newest first"},
+            {value: "reactions", name: "Most reactions"},
+            {value: "title", name: "Title, A to Z"}
         ]
     }),
 

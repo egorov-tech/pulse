@@ -4,9 +4,6 @@
     @change="handleChange"
     class="my-select"
   >
-    <option disabled value="" class="my-select__placeholder">
-      Select from the list...
-    </option>
     <option
       v-for="option in options"
       :key="option.value"
@@ -70,10 +67,6 @@ export default {
   background-color: var(--color-neutral-100);
   cursor: not-allowed;
   opacity: 0.6;
-}
-
-.my-select__placeholder {
-  color: var(--color-ink-faint);
 }
 
 .my-select__option {

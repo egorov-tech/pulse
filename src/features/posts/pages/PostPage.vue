@@ -5,20 +5,17 @@
       <div class="posts-page__header-inner">
         <!-- Title row -->
         <div class="posts-page__title-row">
-          <h1 class="posts-page__title">Latest News</h1>
-          <router-link to="/favorites" class="posts-page__favorites-link">
-            <Icon icon="ph:heart" width="15" height="15" />
-            Saved ({{ favoritesCount }})
-          </router-link>
+          <h1 class="posts-page__title">Latest stories</h1>
         </div>
 
         <!-- Category chips -->
-        <div class="posts-page__chips" role="group" aria-label="Filter by category">
+        <div class="posts-page__chips" role="group" aria-label="Topic">
           <button
             v-for="chip in tagChips"
             :key="chip.value"
             class="posts-page__chip"
             :class="{ 'posts-page__chip--active': activeTag === chip.value }"
+            :aria-pressed="activeTag === chip.value"
             @click="handleTagChange(chip.value)"
           >{{ chip.label }}</button>
         </div>
@@ -28,19 +25,20 @@
           <div class="posts-page__search-wrap">
             <Icon icon="ph:magnifying-glass" class="posts-page__search-icon" width="16" height="16" />
             <my-input
-              :value="searchQuery"
+              :model-value="searchQuery"
               @input="handleSearchQueryChange"
-              placeholder="Search stories..."
+              placeholder="Search loaded stories"
+              aria-label="Search loaded stories"
               size="medium"
               class="posts-page__search"
             />
           </div>
 
           <my-select
-            :value="selectedSort"
+            :model-value="selectedSort"
             @update:value="handleSortChange"
             :options="sortOptions"
-            placeholder="Sort by"
+            aria-label="Sort stories"
             class="posts-page__select"
           />
 
@@ -65,9 +63,9 @@
     </header>
 
     <!-- Content -->
-    <main class="posts-page__main container">
+    <div class="posts-page__main container">
       <!-- Skeleton loaders -->
-      <div v-if="isPostsLoading && page === 1" class="posts-page__loading">
+      <div v-if="isPostsLoading && !sortedAndSearchedPosts.length && !searchQuery" class="posts-page__loading">
         <div class="skeleton-post featured-skeleton">
           <div class="skeleton-kicker"></div>
           <div class="skeleton-title skeleton-title--large"></div>
@@ -89,10 +87,10 @@
       </div>
 
       <!-- Empty state -->
-      <div v-else-if="sortedAndSearchedPosts.length === 0 && !isPostsLoading" class="posts-page__empty">
+      <div v-else-if="sortedAndSearchedPosts.length === 0 && !isPostsLoading && !error" class="posts-page__empty">
         <Icon icon="ph:newspaper" width="48" height="48" class="posts-page__empty-icon" />
-        <h3 class="posts-page__empty-title">No stories found</h3>
-        <p class="posts-page__empty-description">Try adjusting your search or check back later</p>
+        <h2 class="posts-page__empty-title">Nothing matches</h2>
+        <p class="posts-page__empty-description">Search looks through the stories already loaded. Clear it or pick another topic.</p>
       </div>
 
       <!-- Post list -->
@@ -103,7 +101,7 @@
       />
 
       <!-- Loading more -->
-      <div v-if="isPostsLoading && page > 1" class="posts-page__loading-more">
+      <div v-if="isPostsLoading && sortedAndSearchedPosts.length" class="posts-page__loading-more">
         <Icon icon="ph:circle-notch" width="24" height="24" class="spinning" />
       </div>
 
@@ -112,12 +110,10 @@
 
       <!-- Error -->
       <div v-if="error" class="error-message" role="alert">
-        <Icon icon="ph:warning" width="20" height="20" />
-        <div>
-          <p><strong>Couldn't reach the news source. Showing recent cached stories.</strong></p>
-        </div>
+        <p>DEV didn't respond, so {{ sortedAndSearchedPosts.length ? 'the next stories are not here yet' : 'there is nothing to show yet' }}.</p>
+        <my-button variant="secondary" size="medium" @click="retry">Try again</my-button>
       </div>
-    </main>
+    </div>
 
     <!-- Scroll-to-top -->
     <transition name="fade">
@@ -153,13 +149,9 @@ export default {
       "activeTag",
       "sortOptions",
       "showScrollTop",
-      "error",
-      "favorites"
+      "error"
     ]),
     ...mapGetters("post", ["sortedAndSearchedPosts"]),
-    favoritesCount() {
-      return this.favorites.length;
-    },
     tagChips() {
       return [
         { label: 'All', value: '' },
@@ -178,7 +170,7 @@ export default {
       "setShowScrollTop",
       "removePost"
     ]),
-    ...mapActions("post", ["loadMorePosts", "fetchPosts", "setTag"]),
+    ...mapActions("post", ["loadMorePosts", "fetchPosts", "retry", "setTag"]),
     deletePost(postId) {
       this.removePost(postId);
     },
@@ -218,9 +210,6 @@ export default {
   border-bottom: 1px solid var(--color-rule);
   background: var(--color-paper);
   padding: var(--spacing-lg) var(--spacing-xl);
-  position: sticky;
-  top: var(--masthead-height, 0);
-  z-index: 50;
   transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
@@ -228,11 +217,14 @@ export default {
   max-width: var(--container-max);
   margin: 0 auto;
   display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md) var(--spacing-lg);
 }
 
 .posts-page__title-row {
+  flex: 1 0 100%;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -242,33 +234,11 @@ export default {
 
 .posts-page__title {
   font-family: var(--font-serif);
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-medium);
   letter-spacing: -0.02em;
   color: var(--color-ink);
   line-height: 1;
-}
-
-.posts-page__favorites-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-family: var(--font-sans);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-caps);
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-  text-decoration: none;
-  padding: 0.375rem 0.75rem;
-  border: 1px solid var(--color-rule);
-  border-radius: var(--border-radius-sm);
-  transition: color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.posts-page__favorites-link:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
 }
 
 /* Controls */
@@ -282,8 +252,7 @@ export default {
 .posts-page__search-wrap {
   position: relative;
   flex: 1;
-  min-width: 200px;
-  max-width: 360px;
+  width: 240px;
 }
 
 .posts-page__search-icon {
@@ -300,7 +269,7 @@ export default {
 }
 
 .posts-page__select {
-  min-width: 160px;
+  width: auto;
   flex-shrink: 0;
 }
 
@@ -469,14 +438,14 @@ export default {
 /* ── Error ── */
 .error-message {
   display: flex;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
   margin-top: var(--spacing-xl);
-  border: 1px solid rgba(214, 72, 43, 0.3);
-  border-left: 3px solid var(--color-accent);
-  background: var(--color-accent-light);
-  color: var(--color-accent);
+  border-block: 1px solid var(--color-ink);
+  color: var(--color-ink);
   font-size: var(--font-size-sm);
 }
 
@@ -511,27 +480,26 @@ export default {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-caps);
-  text-transform: uppercase;
   color: var(--color-ink-muted);
   background: transparent;
   border: 1px solid var(--color-rule);
   border-radius: var(--border-radius-sm);
-  padding: 0.25rem 0.625rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
   cursor: pointer;
   transition: color var(--transition-fast), border-color var(--transition-fast);
   line-height: 1.4;
 }
 
-.posts-page__chip:hover {
+.posts-page__chip:hover:not(.posts-page__chip--active) {
   color: var(--color-accent);
   border-color: var(--color-accent);
 }
 
 .posts-page__chip--active {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
-  background: var(--color-accent-light);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+  background: var(--color-ink);
 }
 
 @media (max-width: 768px) {
@@ -540,12 +508,8 @@ export default {
     position: static;
   }
 
-  .posts-page__title {
-    font-size: var(--font-size-xl);
-  }
-
   .posts-page__controls {
-    flex-wrap: wrap;
+    flex: 1 1 100%;
   }
 
   .posts-page__search-wrap {

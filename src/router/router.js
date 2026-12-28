@@ -7,8 +7,7 @@ const routes = [
     },
     {
         path: '/main',
-        name: 'Main',
-        component: () => import('@/features/posts/pages/Main.vue'),
+        redirect: '/posts',
     },
     {
         path: '/about',

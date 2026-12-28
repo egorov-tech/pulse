@@ -10,7 +10,7 @@
             Back to feed
           </router-link>
           <div class="favorites-page__title-row">
-            <h1 class="favorites-page__title">Saved Stories</h1>
+            <h1 class="favorites-page__title">Saved stories</h1>
             <span class="favorites-page__count" v-if="favorites.length > 0">
               {{ favorites.length }} {{ favorites.length === 1 ? 'article' : 'articles' }}
             </span>
@@ -20,13 +20,13 @@
 
       <div class="favorites-page__rule"></div>
 
-      <main class="favorites-page__main">
+      <div class="favorites-page__main">
         <div v-if="favorites.length === 0" class="favorites-page__empty">
           <Icon icon="ph:heart" width="40" height="40" class="favorites-page__empty-icon" />
-          <h2 class="favorites-page__empty-title">No saved articles yet</h2>
-          <p class="favorites-page__empty-desc">Click the heart icon on any story to save it here</p>
+          <h2 class="favorites-page__empty-title">No saved stories yet</h2>
+          <p class="favorites-page__empty-desc">Press the heart on any story and it will appear here</p>
           <my-button @click="$router.push('/posts')" variant="primary" size="medium">
-            Browse Stories
+            Browse stories
           </my-button>
         </div>
 
@@ -35,7 +35,7 @@
           :posts="favorites"
           @delete="handleRemoveFavorite"
         />
-      </main>
+      </div>
     </div>
   </div>
 </template>
@@ -81,8 +81,6 @@ export default {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-caps);
-  text-transform: uppercase;
   color: var(--color-ink-muted);
   text-decoration: none;
   margin-bottom: var(--spacing-md);
@@ -114,8 +112,6 @@ export default {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-caps);
-  text-transform: uppercase;
   color: var(--color-accent);
   padding: 0.25rem 0.625rem;
   border: 1px solid rgba(214, 72, 43, 0.3);

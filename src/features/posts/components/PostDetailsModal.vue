@@ -22,7 +22,7 @@
           <!-- Header -->
           <header class="post-details-modal__header">
             <div v-if="post.source || post.category" class="post-details-modal__kicker">
-              {{ post.category || post.source }}
+              #{{ post.category || post.source }}
             </div>
             <h2
               :id="`modal-title-${post.id}`"
@@ -38,7 +38,6 @@
           <!-- Meta -->
           <div class="post-details-modal__meta">
             <span v-if="post.source" class="post-details-modal__source">{{ post.source }}</span>
-            <span v-if="post.source && post.publishedAt" aria-hidden="true">·</span>
             <time v-if="post.publishedAt" :datetime="post.publishedAt">
               {{ formatDate(post.publishedAt) }}
             </time>
@@ -61,7 +60,7 @@
               size="small"
             >
               <Icon icon="ph:arrow-square-out" width="14" height="14" />
-              Read Full Article
+              Read on DEV
             </my-button>
           </div>
         </article>
@@ -174,8 +173,6 @@ export default {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-caps);
-  text-transform: uppercase;
   color: var(--color-accent);
   margin-bottom: 0.625rem;
 }

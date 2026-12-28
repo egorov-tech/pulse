@@ -1,61 +1,49 @@
 import newsService from "@/features/posts/services/newsService.js";
 
-async function fetchArticlesWithFallback({ page, pageSize, tag }) {
-    try {
-        return {
-            data: await newsService.fetchArticles({ page, pageSize, tag }),
-            error: null
-        };
-    } catch (error) {
-        return {
-            data: newsService.getFallbackData(page, pageSize),
-            error: error.message || 'Failed to fetch articles'
-        };
-    }
-}
-
 export const postActions = {
     async fetchPosts({ state, commit }) {
-        if (state.isPostsLoading) return;
-
-        commit('setLoading', true);
-        commit('setError', null);
+        commit('setPosts', []);
         commit('setPage', 1);
         commit('setHasMore', true);
-
-        const { data, error } = await fetchArticlesWithFallback({
-            page: 1,
-            pageSize: state.limit,
-            tag: state.activeTag
-        });
-
-        commit('setPosts', data.articles);
-        commit('setHasMore', data.hasMore);
-        commit('setError', error);
-        commit('setLoading', false);
+        await loadPage({ state, commit }, 1);
     },
 
     async loadMorePosts({ state, commit }) {
-        if (state.isPostsLoading || !state.hasMore) return;
+        // После ошибки следующую страницу запрашивает только сам читатель
+        if (state.isPostsLoading || !state.hasMore || state.error || !state.posts.length) return;
+        await loadPage({ state, commit }, state.page + 1);
+    },
 
-        const nextPage = state.page + 1;
-        commit('setLoading', true);
-        commit('setPage', nextPage);
-
-        const { data, error } = await fetchArticlesWithFallback({
-            page: nextPage,
-            pageSize: state.limit,
-            tag: state.activeTag
-        });
-
-        commit('addPosts', data.articles);
-        commit('setHasMore', data.hasMore);
-        if (error) commit('setError', error);
-        commit('setLoading', false);
+    async retry({ state, commit }) {
+        await loadPage({ state, commit }, state.posts.length ? state.page + 1 : 1);
     },
 
     setTag({ commit, dispatch }, tag) {
         commit('setActiveTag', tag);
-        dispatch('fetchPosts');
+        return dispatch('fetchPosts');
     }
 };
+
+let lastRequest = 0;
+
+async function loadPage({ state, commit }, page) {
+    const request = ++lastRequest;
+    commit('setLoading', true);
+    commit('setError', null);
+    try {
+        const { articles, hasMore } = await newsService.fetchArticles({
+            page,
+            pageSize: state.limit,
+            tag: state.activeTag
+        });
+        // Пока ждали ответ, читатель мог выбрать другую тему
+        if (request !== lastRequest) return;
+        commit(page === 1 ? 'setPosts' : 'addPosts', articles);
+        commit('setPage', page);
+        commit('setHasMore', hasMore);
+    } catch (error) {
+        if (request === lastRequest) commit('setError', error.message || 'Failed to fetch articles');
+    } finally {
+        if (request === lastRequest) commit('setLoading', false);
+    }
+}

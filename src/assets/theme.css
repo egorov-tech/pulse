@@ -6,14 +6,14 @@
     --color-paper-warm:     #f0ece3;
     --color-ink:            #16151a;
     --color-ink-muted:      #5a5660;
-    --color-ink-faint:      #a09aaa;
+    --color-ink-faint:      #6f6976;
     --color-rule:           #d8d3ca;
     --color-surface:        #ffffff;
     --color-surface-alt:    #f0ece3;
 
     /* ── Accent: editorial red ── */
-    --color-accent:         #d6482b;
-    --color-accent-hover:   #b83a21;
+    --color-accent:         #b83a21;
+    --color-accent-hover:   #972e1a;
     --color-accent-light:   #fdf0ed;
     --color-accent-muted:   rgba(214, 72, 43, 0.12);
 
@@ -62,8 +62,8 @@
     --font-serif:           'Newsreader', Georgia, 'Times New Roman', serif;
     --font-sans:            'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
 
-    --font-size-xs:         0.6875rem;  /* 11px */
-    --font-size-sm:         0.8125rem;  /* 13px */
+    --font-size-xs:         0.8125rem;  /* 13px */
+    --font-size-sm:         0.9375rem;  /* 15px */
     --font-size-base:       1rem;       /* 16px */
     --font-size-lg:         1.125rem;   /* 18px */
     --font-size-xl:         1.25rem;    /* 20px */
@@ -83,7 +83,6 @@
     --line-height-base:     1.6;
     --line-height-loose:    1.8;
 
-    --letter-spacing-caps:  0.08em;
     --letter-spacing-wide:  0.03em;
 
     /* ── Spacing ── */

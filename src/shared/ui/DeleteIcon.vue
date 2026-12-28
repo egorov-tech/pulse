@@ -4,7 +4,7 @@
       class="delete-icon"
       @click="showConfirm = true"
       :title="title"
-      aria-label="Delete post"
+      aria-label="Remove from list"
     >
       <Icon icon="ph:trash" width="16" height="16" />
     </button>
@@ -16,12 +16,12 @@
         @click.self="showConfirm = false"
         role="dialog"
         aria-modal="true"
-        aria-label="Confirm deletion"
+        aria-label="Confirm removal"
       >
         <div class="confirm-dialog">
-          <p class="confirm-text">Delete this post?</p>
+          <p class="confirm-text">Remove this story from the list?</p>
           <div class="confirm-actions">
-            <button class="btn btn--danger" @click="confirmDelete">Delete</button>
+            <button class="btn btn--danger" @click="confirmDelete">Remove</button>
             <button class="btn btn--secondary" @click="showConfirm = false">Cancel</button>
           </div>
         </div>

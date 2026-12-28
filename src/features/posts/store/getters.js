@@ -23,8 +23,10 @@ export const postGetters = {
             if (valA === undefined) return 1;
             if (valB === undefined) return -1;
             
+            if (key === 'publishedAt') return new Date(valB) - new Date(valA);
+
             return typeof valA === 'number' && typeof valB === 'number'
-                ? valA - valB
+                ? valB - valA
                 : String(valA).localeCompare(String(valB), undefined, {numeric: true});
         });
     },

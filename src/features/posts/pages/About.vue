@@ -5,10 +5,9 @@
     <div class="container">
       <!-- Header -->
       <header class="about-page__header">
-        <p class="about-page__kicker">About</p>
-        <h1 class="about-page__title">Pulse: A Digital Broadsheet</h1>
+        <h1 class="about-page__title">How Pulse works</h1>
         <p class="about-page__subtitle">
-          Crafted with Vue 3 &amp; modern web standards
+          A reader for DEV articles, laid out like a newspaper
         </p>
       </header>
 
@@ -19,32 +18,27 @@
         <!-- Main column -->
         <div class="about-page__main-col">
           <section class="about-page__section">
-            <h2 class="about-page__section-title">Our Mission</h2>
+            <h2 class="about-page__section-title">What it does</h2>
             <p class="about-page__text">
-              Pulse is built on the belief that reading the news should feel as elegant
-              as the best editorial design — clean typography, deliberate hierarchy, and
-              zero visual noise competing with the content.
+              Pulse loads public articles from the DEV API. You can pick a topic, sort and
+              search what is loaded, pin a story to the top or save it for later.
             </p>
             <p class="about-page__text">
-              The application lets you browse, search, and save technology stories from
-              around the world. Every design decision serves readability: a paper-toned
-              palette, a proper serif display face, and a layout that echoes the tradition
-              of broadsheet journalism.
+              Saved stories stay in this browser. There is no account, and nothing is sent
+              anywhere except the requests to DEV.
             </p>
             <p class="about-page__text">
-              Developed by Egorov and validated by Oleshkevich — built to demonstrate
-              that portfolio work can meet production-level quality.
+              Built by Artem Egorov, reviewed by Oleshkevich.
             </p>
           </section>
 
           <div class="about-page__inner-rule"></div>
 
           <section class="about-page__section">
-            <h2 class="about-page__section-title">Why Vue.js?</h2>
+            <h2 class="about-page__section-title">What is inside</h2>
             <p class="about-page__text">
-              Vue 3's Single File Components and reactive state management via Vuex make it
-              straightforward to build performant, maintainable SPAs. Its progressive
-              philosophy keeps bundle sizes lean while supporting complex feature sets.
+              The feed lives in one Vuex module. The service turns a DEV response into the
+              app's own article model, so components don't depend on the API format.
             </p>
           </section>
         </div>
@@ -61,18 +55,18 @@
           <div class="about-page__sidebar-rule"></div>
 
           <div class="about-page__sidebar-block">
-            <h3 class="about-page__sidebar-title">Quick Links</h3>
+            <h3 class="about-page__sidebar-title">Pages</h3>
             <ul class="about-page__sidebar-links">
               <li>
                 <router-link to="/posts" class="about-page__sidebar-link">
                   <Icon icon="ph:newspaper" width="14" height="14" />
-                  Browse Feed
+                  Latest stories
                 </router-link>
               </li>
               <li>
                 <router-link to="/favorites" class="about-page__sidebar-link">
                   <Icon icon="ph:heart" width="14" height="14" />
-                  Saved Stories
+                  Saved stories
                 </router-link>
               </li>
             </ul>
@@ -80,16 +74,6 @@
         </aside>
       </div>
 
-      <!-- CTA -->
-      <div class="about-page__cta">
-        <div class="about-page__cta-rule"></div>
-        <div class="about-page__cta-inner">
-          <p class="about-page__cta-text">Ready to start reading?</p>
-          <router-link to="/posts" class="about-page__button">
-            Open the Feed
-          </router-link>
-        </div>
-      </div>
     </div>
   </div>
 </template>
@@ -102,7 +86,7 @@ export default {
   components: { Icon },
   data() {
     return {
-      techStack: ['Vue 3', 'Vue Router', 'Vuex', 'Vite', 'Axios', 'Dev.to API', 'ES6+']
+      techStack: ['Vue 3', 'Vue Router', 'Vuex', 'Vite', 'Axios', 'DEV API']
     };
   }
 };
@@ -120,15 +104,13 @@ export default {
 
 /* Header */
 .about-page__header {
-  padding: var(--spacing-xl) var(--spacing-2xl);
+  padding: var(--spacing-xl) 0;
 }
 
 .about-page__kicker {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-caps);
-  text-transform: uppercase;
   color: var(--color-accent);
   margin-bottom: var(--spacing-md);
 }
@@ -219,8 +201,6 @@ export default {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-caps);
-  text-transform: uppercase;
   color: var(--color-ink-faint);
   margin-bottom: var(--spacing-md);
 }
@@ -271,55 +251,6 @@ export default {
 
 .about-page__sidebar-link:hover {
   color: var(--color-accent);
-}
-
-/* CTA */
-.about-page__cta {
-  margin-top: var(--spacing-2xl);
-}
-
-.about-page__cta-rule {
-  border: none;
-  border-top: 1px solid var(--color-rule);
-  margin-bottom: var(--spacing-xl);
-}
-
-.about-page__cta-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-  flex-wrap: wrap;
-}
-
-.about-page__cta-text {
-  font-family: var(--font-serif);
-  font-size: var(--font-size-xl);
-  color: var(--color-ink-muted);
-  font-style: italic;
-  transition: color 0.35s ease;
-}
-
-.about-page__button {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-sans);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  padding: 0.625rem 1.25rem;
-  background: var(--color-accent);
-  color: #ffffff;
-  border: 1px solid var(--color-accent);
-  border-radius: var(--border-radius-sm);
-  transition: background var(--transition-fast), border-color var(--transition-fast);
-}
-
-.about-page__button:hover {
-  background: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  color: #ffffff;
 }
 
 @media (max-width: 1024px) {

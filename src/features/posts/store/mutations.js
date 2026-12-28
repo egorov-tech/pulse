@@ -20,7 +20,8 @@ export const postMutations = {
 
     addPosts(state, newPosts) {
         if (!Array.isArray(newPosts)) return;
-        const mapped = newPosts.map(p => ({
+        const known = new Set(state.posts.map(p => p.id));
+        const mapped = newPosts.filter(p => !known.has(p.id)).map(p => ({
             ...p,
             pinned: p.pinned || false
         }));
