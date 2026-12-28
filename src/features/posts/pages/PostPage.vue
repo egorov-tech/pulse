@@ -269,7 +269,7 @@ export default {
 }
 
 .posts-page__select {
-  width: auto;
+  width: 11rem;
   flex-shrink: 0;
 }
 
@@ -278,6 +278,25 @@ export default {
   display: flex;
   align-items: center;
   gap: 0.375rem;
+}
+
+.posts-page__controls :deep(input),
+.posts-page__controls .posts-page__refresh {
+  height: 44px;
+}
+@media (max-width: 42rem) {
+  .posts-page__header .posts-page__chips {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .posts-page__chips .posts-page__chip {
+    padding-inline: 0;
+    min-height: 42px;
+    font-size: clamp(12px, 3.45vw, 14px);
+  }
+  .posts-page__refresh { min-width: 44px; justify-content: center; }
+  .posts-page__controls :deep(input) { font-size: 16px; }
 }
 
 /* ── Main content ── */

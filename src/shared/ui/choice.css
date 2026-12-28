@@ -1,0 +1,81 @@
+.choice {
+  position: relative;
+  min-width: 0;
+}
+.choice-control, .choice-menu {
+  font: inherit;
+  color: var(--choice-ink);
+  background: var(--choice-bg);
+  border: 1px solid var(--choice-border);
+  border-radius: var(--choice-radius, 0);
+  text-align: left;
+}
+.choice-control {
+  width: 100%;
+  min-height: var(--choice-height, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .5rem .875rem;
+  cursor: pointer;
+}
+.choice-control span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.choice-control::after {
+  content: '';
+  flex: none;
+  width: .44rem;
+  height: .44rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.choice-control[aria-expanded=true]::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.choice-control[aria-expanded=true] { border-color: var(--choice-ink); }
+.choice-control:focus-visible { outline: 2px solid var(--choice-focus); outline-offset: 2px; }
+.choice-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 5px);
+  right: 0;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(22rem, 90vw);
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 10px 24px #10141a21;
+}
+.choice-menu.above { top: auto; bottom: calc(100% + 5px); }
+.choice-menu [role=option] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  cursor: pointer;
+  border-radius: var(--choice-radius, 0);
+}
+.choice-menu [aria-selected=true] { font-weight: 600; }
+.choice-menu [aria-selected=true]::after {
+  content: '';
+  width: .35rem;
+  height: .7rem;
+  flex: none;
+  margin-right: .25rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.choice-menu .highlight { background: var(--choice-tint); }
+@media (hover: hover) {
+  .choice-control:hover { border-color: var(--choice-ink); }
+  .choice-menu [role=option]:hover { background: var(--choice-tint); }
+}
